@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Dashboard</title>
+</head>
+<body>
+    <h1>Test Dashboard</h1>
+    
+    <button onclick="testData()">Test Data.js</button>
+    <button onclick="testAuth()">Test Auth</button>
+    
+    <div id="result"></div>
+    
+    <script src="data.js"></script>
+    <script>
+        function testData() {
+            const result = document.getElementById('result');
+            try {
+                const pcs = InventoryData.getAllPCs();
+                result.innerHTML = `<p>PCs trouvés: ${pcs.length}</p>`;
+                console.log('PCs:', pcs);
+            } catch (e) {
+                result.innerHTML = `<p style="color:red">Erreur: ${e.message}</p>`;
+                console.error('Erreur test:', e);
+            }
+        }
+        
+        function testAuth() {
+            // Simuler une session
+            const session = {
+                username: 'admin',
+                name: 'Administrateur',
+                role: 'ADMIN'
+            };
+            sessionStorage.setItem('userSession', JSON.stringify(session));
+            alert('Session créée, rechargez la page');
+        }
+    </script>
+</body>
+</html>
